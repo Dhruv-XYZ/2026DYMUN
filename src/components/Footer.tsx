@@ -12,7 +12,7 @@ export function Footer() {
 
   const links = [
     // A section with a page of its own links to that page; the rest scroll to the section.
-    ...nav.map((item) => ({
+    ...nav.filter((item) => item.id !== 'register').map((item) => ({
       label: item.label,
       href: item.path,
     })),

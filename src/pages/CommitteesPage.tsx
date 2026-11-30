@@ -2,11 +2,10 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Reveal } from '@/components/Reveal'
 import { Section } from '@/components/Section'
-import { committeePage, pages, sections } from '@/data/site.js'
-import { useAnchorNavigate } from '@/hooks/use-active-section'
+import { ClosedButton } from '@/components/register/ClosedButton'
+import { committeePage, sections } from '@/data/site.js'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { groups, logoFor } from '@/lib/committees'
-import { withBase } from '@/lib/base'
 
 /** Tile colours, taken in turn: ink, deep amber, dark gold. `sub` is the full-form colour on each. */
 const TILES = [
@@ -21,7 +20,6 @@ const TILES = [
  */
 export default function CommitteesPage() {
   const copy = sections.committees
-  const navigate = useAnchorNavigate()
   usePageMeta('committees')
 
   return (
@@ -81,17 +79,7 @@ export default function CommitteesPage() {
       ))}
 
       <div className="px-5 pt-16 md:px-10 md:pt-24">
-        <a
-          href={withBase('/register')}
-          onClick={navigate}
-          className="group inline-flex items-center gap-3 text-lg font-semibold text-fg underline decoration-tone decoration-1 underline-offset-8 transition-colors duration-200 hover:text-orange hover:decoration-orange"
-        >
-          {pages.committees.registerLink}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </a>
+        <ClosedButton className="px-8 py-4 text-base" />
       </div>
     </Section>
   )

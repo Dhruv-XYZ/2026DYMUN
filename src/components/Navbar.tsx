@@ -4,6 +4,7 @@ import { Button as AriaButton } from 'react-aria-components'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Dropdown } from '@/components/base/dropdown/dropdown'
 import { SchoolChip } from '@/components/SchoolChip'
+import { ClosedButton } from '@/components/register/ClosedButton'
 import { nav, site } from '@/data/site.js'
 import { useAnchorNavigate } from '@/hooks/use-active-section'
 import { groups } from '@/lib/committees'
@@ -79,7 +80,8 @@ function CommitteesMenu({ active, anchorRef }: { active: boolean; anchorRef: Ref
 
 /**
  * The site's navigation: a rectangular bar fixed to the top of every page. Only the
- * link buttons inside it (the current section and Register) are pill-shaped. On the left
+ * link buttons inside it (the current section and the disabled
+ * Register button) are pill-shaped. On the left
  * the DYMUN emblem, a divider, then the school's logo (which opens its own dropdown).
  * On the right the section links, with the current one marked; below 1024px they sit
  * behind a menu button instead.
@@ -102,7 +104,6 @@ export function Navbar() {
     href: item.path,
     active: item.id === activeId,
   }))
-  const lastId = items[items.length - 1]?.id
 
   // The menu closes on Escape and whenever the page changes.
   useEffect(() => setOpen(false), [pathname])
@@ -135,7 +136,9 @@ export function Navbar() {
         {/* Links (desktop) */}
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {items.map((item) =>
-            item.id === 'committees' ? (
+            item.id === 'register' ? (
+              <ClosedButton key={item.id} label={item.label} className="ml-3 px-4 py-2.5 text-[0.72rem]" />
+            ) : item.id === 'committees' ? (
               <CommitteesMenu key={item.id} active={item.active} anchorRef={headerRef} />
             ) : (
               <a
@@ -145,9 +148,7 @@ export function Navbar() {
                 aria-current={item.active ? 'true' : undefined}
                 className={cn(
                   'relative rounded-full px-4 py-2.5 text-[0.72rem] font-semibold tracking-[0.04em] uppercase transition-colors duration-200',
-                  item.id === lastId
-                    ? 'ml-3 bg-orange text-ink hover:bg-gold-light'
-                    : item.active
+                  item.active
                       ? 'bg-ink text-orange'
                       : 'text-fg-muted hover:text-fg',
                 )}
@@ -180,20 +181,26 @@ export function Navbar() {
           <ul>
             {items.map((item) => (
               <li key={item.id} className="border-b border-line">
-                <a
-                  href={withBase(item.href)}
-                  onClick={(event) => {
-                    setOpen(false)
-                    navigate(event)
-                  }}
-                  aria-current={item.active ? 'true' : undefined}
-                  className={cn(
-                    'flex h-14 items-center text-lg font-extrabold tracking-[-0.01em] uppercase',
-                    item.active ? 'text-gold-dark' : 'text-fg',
-                  )}
-                >
-                  {item.label}
-                </a>
+                {item.id === 'register' ? (
+                  <div className="flex h-16 items-center">
+                    <ClosedButton className="h-11 px-5 text-sm" />
+                  </div>
+                ) : (
+                  <a
+                    href={withBase(item.href)}
+                    onClick={(event) => {
+                      setOpen(false)
+                      navigate(event)
+                    }}
+                    aria-current={item.active ? 'true' : undefined}
+                    className={cn(
+                      'flex h-14 items-center text-lg font-extrabold tracking-[-0.01em] uppercase',
+                      item.active ? 'text-gold-dark' : 'text-fg',
+                    )}
+                  >
+                    {item.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>

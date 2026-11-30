@@ -1,5 +1,6 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import { ClosedButton } from '@/components/register/ClosedButton'
 import { committeePage, sections, site } from '@/data/site.js'
 import { detailsFor } from '@/data/committeeDetails.js'
 import { usePageMeta } from '@/hooks/use-page-meta'
@@ -17,12 +18,9 @@ const initialsOf = (name: string) =>
 
 const card = 'rounded-3xl bg-[color-mix(in_srgb,var(--color-cream)_55%,white)] p-7 shadow-[0_8px_28px_rgb(0_0_0/0.06)] md:p-9'
 
-const buttonClass =
-  'inline-flex h-13 items-center justify-center gap-2 rounded-full bg-orange px-8 py-4 text-base font-bold text-ink transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]'
-
 /**
  * /committees/:id. A dark banner with the committee's logo, name and full form; then the
- * agenda (with the register button) beside the description; then the two chairs as cards;
+ * agenda (with the disabled register button) beside the description; then the two chairs as cards;
  * then the previous and next committees. No dividers.
  */
 export default function CommitteePage() {
@@ -100,10 +98,7 @@ export default function CommitteePage() {
           <div>
             <h2 className="text-3xl font-extrabold tracking-[-0.03em] md:text-4xl">{copy.agenda}</h2>
             <p className="mt-5 max-w-[46ch] text-xl leading-snug font-bold text-fg md:text-2xl">{agenda}</p>
-            <Link to="/register" className={`mt-8 ${buttonClass}`}>
-              {copy.register}
-              <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
-            </Link>
+            <ClosedButton className="mt-8 px-8 py-4 text-base" />
           </div>
         )}
         <div>
@@ -112,10 +107,7 @@ export default function CommitteePage() {
             {details.about || copy.aboutPending}
           </p>
           {!committee.hasAgenda && (
-            <Link to="/register" className={`mt-8 ${buttonClass}`}>
-              {copy.register}
-              <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
-            </Link>
+            <ClosedButton className="mt-8 px-8 py-4 text-base" />
           )}
         </div>
       </div>
