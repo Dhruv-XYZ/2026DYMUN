@@ -76,9 +76,9 @@ export const seo = {
   },
   register: {
     path: '/register',
-    title: "Register for DYMUN '26 | Delegates",
+    title: "Registrations Closed | DYMUN '26",
     description:
-      'Register for DYMUN 2026, the Model UN conference at D Y Patil International School, Navi Mumbai: join as a delegate, with fees and how to register.',
+      'Registrations for DYMUN 2026, the Model UN conference at D Y Patil International School, Navi Mumbai, are now closed. The conference is on 4 and 5 December.',
   },
   contact: {
     path: '/contact',
@@ -117,7 +117,6 @@ export const hero = {
   close: 'Begin.',
   /** What screen readers hear instead of a word changing every few seconds. */
   spoken: 'Where diplomacy, debate, delegates and resolutions begin.',
-  primaryCta: 'Register',
   secondaryCta: 'Explore committees',
 }
 
@@ -188,7 +187,6 @@ export const committeePage = {
   messagePending: 'A message from the chair will be added here.',
   previous: 'Previous committee',
   next: 'Next committee',
-  register: 'Register for this committee',
   view: 'View committee',
 }
 
@@ -212,7 +210,6 @@ export const pages = {
   committees: {
     lead: 'All',
     accent: 'committees',
-    registerLink: 'Register for a committee',
   },
   team: {
     link: 'Meet the team',

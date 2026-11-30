@@ -21,6 +21,9 @@ const PALETTE = [
   '#ede6d6', // text
   '#b3ada0', // text-muted (brief value #9a9486, made 30% more solid)
   '#484339', // ink-muted (added: muted text on cream, 30% more solid)
+  '#c9c7c2', // disabled (added: disabled buttons)
+  '#4f4c46', // disabled-text (added)
+  '#a30d0d', // alert (added: red words on the registrations-closed band)
   '#1aa6a6', // teal (added: the third colour in the waves, in place of amber-deep)
 ]
 

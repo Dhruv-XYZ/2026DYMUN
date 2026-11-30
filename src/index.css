@@ -44,6 +44,9 @@
   --color-text-muted: #b3ada0; /* secondary text on dark, 30% more solid than the brief's original grey */
   --color-ink-text: #141414; /* text on cream */
   --color-ink-muted: #484339; /* secondary text on cream (added for contrast, 30% more solid) */
+  --color-disabled: #c9c7c2; /* disabled buttons */
+  --color-disabled-text: #4f4c46; /* words on disabled buttons */
+  --color-alert: #a30d0d; /* red: the registrations-closed band */
   --color-black: #000;
   --color-white: #fff;
 
@@ -58,7 +61,14 @@
   --animate-glow-spin-reverse: glow-spin 44s linear infinite reverse;
   --animate-glow-breathe: glow-breathe 6s ease-in-out infinite;
   --animate-shimmer: shimmer 1.9s linear infinite;
+  --animate-ticker: ticker 40s linear infinite;
   --animate-fade-in: fade-in 0.9s ease-out both;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes fade-in {
     from {
